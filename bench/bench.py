@@ -21,16 +21,7 @@ from datasets import load_from_disk
 from utils.profiler import Profiler
 from utils.dataio import load_composite, export_images
 from utils.embed import embed_images, to_hf_dataset, embed_text
-from adaptors.faiss_backend import BACKENDS as FAISS_BACKENDS
-from adaptors.qdrant_backend import BACKENDS as QDRANT_BACKENDS
-from adaptors.weaviate_backend import BACKENDS as WEAVIATE_BACKENDS
-from adaptors.milvus_backend import BACKENDS as MILVUS_BACKENDS
-
-ALL_BACKENDS = {}
-ALL_BACKENDS.update(FAISS_BACKENDS)
-ALL_BACKENDS.update(QDRANT_BACKENDS)
-ALL_BACKENDS.update(WEAVIATE_BACKENDS)
-ALL_BACKENDS.update(MILVUS_BACKENDS)
+from adaptors import BACKENDS
 
 def load_cfg(path="configs/bench.yaml"):
     with open(path, "r") as f: return yaml.safe_load(f)
@@ -86,7 +77,7 @@ def _init_backend(backend_name: str, dim: int, metric: str, params: Dict[str,Any
     """Instantiate backend and call init(), scrubbing reserved keys from params.
     Prevents errors like: TypeError: ... init() got multiple values for keyword 'metric'.
     """
-    cls = ALL_BACKENDS[backend_name]
+    cls = BACKENDS[backend_name]
     be = cls()
     # Avoid passing duplicate values for explicit kwargs
     safe_params = dict(params) if params else {}
@@ -233,19 +224,19 @@ def main():
     sp.set_defaults(func=cmd_embed)
 
     sp = sub.add_parser("build", help="Build index for a backend")
-    sp.add_argument("--backend", required=True, choices=list(ALL_BACKENDS.keys()))
+    sp.add_argument("--backend", required=True, choices=list(BACKENDS.keys()))
     sp.add_argument("--hf_dir", default=None)
     sp.set_defaults(func=cmd_build)
 
     sp = sub.add_parser("search", help="Profile search on a backend and compute recall@K vs exact baseline")
-    sp.add_argument("--backend", required=True, choices=list(ALL_BACKENDS.keys()))
+    sp.add_argument("--backend", required=True, choices=list(BACKENDS.keys()))
     sp.add_argument("--hf_dir", default=None)
     sp.add_argument("--topk", type=int, default=None)
     sp.add_argument("--queries", default=None)
     sp.set_defaults(func=cmd_search)
 
     sp = sub.add_parser("update", help="Upsert + delete workflow on a backend")
-    sp.add_argument("--backend", required=True, choices=list(ALL_BACKENDS.keys()))
+    sp.add_argument("--backend", required=True, choices=list(BACKENDS.keys()))
     sp.add_argument("--hf_dir", default=None)
     sp.add_argument("--add", type=int, default=None)
     sp.add_argument("--delete", type=int, default=None)

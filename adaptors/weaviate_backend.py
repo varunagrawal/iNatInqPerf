@@ -1,4 +1,4 @@
-    # adaptors/weaviate_backend.py
+# adaptors/weaviate_backend.py
 from typing import Dict, Any, Tuple, Sequence
 import os
 import numpy as np

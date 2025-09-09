@@ -136,11 +136,6 @@ class FaissIVFPQ(VectorBackend):
             "nlist": int(getattr(ivf, "nlist", -1)) if ivf is not None else None,
             "nprobe": int(getattr(ivf, "nprobe", -1)) if ivf is not None else None,
         }
-    
-    def drop(self): self.index = None
 
-
-BACKENDS = {
-  "faiss.flat": FaissFlat,
-  "faiss.ivfpq": FaissIVFPQ,
-}
+    def drop(self):
+        self.index = None
