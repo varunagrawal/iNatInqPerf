@@ -172,7 +172,7 @@ class VectorBackend(ABC):
 
 ### Steps:
 1. Write an adapter in `adapters/` (e.g., `weaviate_backend.py`).
-2. Register it in `ALL_BACKENDS` in `bench/bench.py`.
+2. Register it in `BACKENDS` in `adapters/__init__.py`.
 3. Add parameters under `backends:` in `configs/bench.yaml`.
 4. Run `build`, `search`, and `update` with `--backend <your.backend>`.
 

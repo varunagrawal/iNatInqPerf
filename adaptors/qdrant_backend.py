@@ -75,7 +75,3 @@ class QdrantHNSW(VectorBackend):
             self.client.delete_collection(self.collection)
         except Exception:
             pass
-
-BACKENDS = {
-  "qdrant.hnsw": QdrantHNSW,
-}
